@@ -1,0 +1,240 @@
+{
+  "note": "Sample content. Shown only in demo mode or while the database has no posts.",
+  "apps": [
+    {
+      "id": "n1",
+      "title": "Essay Feedback Sorter",
+      "author": {
+        "name": "Ms. Rivera",
+        "handle": "riverateaches",
+        "hue": 12
+      },
+      "audience": "teachers",
+      "field": null,
+      "bottleneck": "Grading 30 essays eats a whole Sunday, and most comments repeat.",
+      "description": "Paste a stack of essays, get them grouped by the same three or four problems, with one feedback note per group you can tweak.",
+      "url": "https://example.com/essay-sorter",
+      "prompts": 4,
+      "minutes": 25,
+      "model": "Claude",
+      "tags": [
+        "grading",
+        "writing"
+      ],
+      "likes": 284,
+      "is_challenge": false,
+      "hours_ago": 3,
+      "comments": [
+        {
+          "name": "Dre Wallace",
+          "handle": "drewall",
+          "hue": 150,
+          "body": "Saved me four hours this weekend. Not exaggerating.",
+          "hours_ago": 2
+        },
+        {
+          "name": "Priya N.",
+          "handle": "priyamakes",
+          "hue": 300,
+          "body": "Can it export the groups to Google Classroom?",
+          "hours_ago": 1
+        }
+      ]
+    },
+    {
+      "id": "n2",
+      "title": "Morning Launchpad",
+      "author": {
+        "name": "Dre Wallace",
+        "handle": "drewall",
+        "hue": 150
+      },
+      "audience": "parents",
+      "field": null,
+      "bottleneck": "School mornings stall on \"where are my shoes\" and nobody knows what is next.",
+      "description": "A picture checklist each kid taps through on the tablet. Parents see who is done from the kitchen.",
+      "url": "https://example.com/morning-launchpad",
+      "prompts": 3,
+      "minutes": 14,
+      "model": "ChatGPT",
+      "tags": [
+        "routines",
+        "kids"
+      ],
+      "likes": 196,
+      "is_challenge": false,
+      "hours_ago": 7,
+      "comments": [
+        {
+          "name": "Ms. Rivera",
+          "handle": "riverateaches",
+          "hue": 12,
+          "body": "Fewer tardies already? Sending this to our parent group.",
+          "hours_ago": 5
+        }
+      ]
+    },
+    {
+      "id": "n3",
+      "title": "Shift Handoff Notes",
+      "author": {
+        "name": "Priya N.",
+        "handle": "priyamakes",
+        "hue": 300
+      },
+      "audience": "field",
+      "field": "Nurses",
+      "bottleneck": "Shift handoffs get rushed and the one detail that matters gets lost.",
+      "description": "Speak or type quick notes per patient; it turns them into a clean handoff card with the urgent items on top.",
+      "url": "https://example.com/handoff-notes",
+      "prompts": 6,
+      "minutes": 38,
+      "model": "Gemini",
+      "tags": [
+        "healthcare",
+        "handoff"
+      ],
+      "likes": 241,
+      "is_challenge": false,
+      "hours_ago": 24,
+      "comments": []
+    },
+    {
+      "id": "n4",
+      "title": "IEP Meeting Prep",
+      "author": {
+        "name": "Tasha Kim",
+        "handle": "tashak",
+        "hue": 190
+      },
+      "audience": "parents",
+      "field": null,
+      "bottleneck": "Parents walk into IEP meetings not knowing what to ask or what changed.",
+      "description": "Answer five questions about your child; get a one-page list of questions and goals to bring to the meeting.",
+      "url": "https://example.com/iep-prep",
+      "prompts": 5,
+      "minutes": 30,
+      "model": "Claude",
+      "tags": [
+        "school",
+        "special-ed"
+      ],
+      "likes": 173,
+      "is_challenge": true,
+      "hours_ago": 33.6,
+      "comments": []
+    },
+    {
+      "id": "n5",
+      "title": "Quote in 60 Seconds",
+      "author": {
+        "name": "Leo Banks",
+        "handle": "leob",
+        "hue": 48
+      },
+      "audience": "field",
+      "field": "Contractors",
+      "bottleneck": "Writing job quotes at night after a full day on site.",
+      "description": "Pick the job type, enter square footage and materials, get a clean quote you can text the customer from the truck.",
+      "url": "https://example.com/quick-quote",
+      "prompts": 3,
+      "minutes": 18,
+      "model": "Cursor",
+      "tags": [
+        "trades",
+        "money"
+      ],
+      "likes": 212,
+      "is_challenge": false,
+      "hours_ago": 48,
+      "comments": [
+        {
+          "name": "Dre Wallace",
+          "handle": "drewall",
+          "hue": 150,
+          "body": "My uncle would pay for this today.",
+          "hours_ago": 24
+        }
+      ]
+    },
+    {
+      "id": "n6",
+      "title": "Seating Chart Solver",
+      "author": {
+        "name": "Ms. Rivera",
+        "handle": "riverateaches",
+        "hue": 12
+      },
+      "audience": "teachers",
+      "field": null,
+      "bottleneck": "Rebuilding seating charts around who can and can't sit together takes forever.",
+      "description": "Add your class and a few \"keep apart\" pairs; it builds a chart that follows every rule in one click.",
+      "url": "https://example.com/seating",
+      "prompts": 2,
+      "minutes": 11,
+      "model": "Claude",
+      "tags": [
+        "classroom"
+      ],
+      "likes": 158,
+      "is_challenge": false,
+      "hours_ago": 72,
+      "comments": []
+    },
+    {
+      "id": "n7",
+      "title": "Med Schedule for Grandma",
+      "author": {
+        "name": "Tasha Kim",
+        "handle": "tashak",
+        "hue": 190
+      },
+      "audience": "parents",
+      "field": null,
+      "bottleneck": "Families caring for an elder lose track of who gave which pill and when.",
+      "description": "Shared pill checklist for the whole family. Anyone taps \"given\" and everyone sees it.",
+      "url": "https://example.com/med-schedule",
+      "prompts": 2,
+      "minutes": 9,
+      "model": "Lovable",
+      "tags": [
+        "caregiving",
+        "family"
+      ],
+      "likes": 127,
+      "is_challenge": false,
+      "hours_ago": 96,
+      "comments": []
+    }
+  ],
+  "bottlenecks": [
+    {
+      "id": "g1",
+      "body": "Teachers: chasing missing permission slips every field trip",
+      "audience": "teachers",
+      "votes": 41,
+      "hours_ago": 5
+    },
+    {
+      "id": "g2",
+      "body": "Parents: splitting kid pickups fairly between three families",
+      "audience": "parents",
+      "votes": 33,
+      "hours_ago": 24
+    },
+    {
+      "id": "g3",
+      "body": "Restaurant managers: covering last-minute call-outs",
+      "audience": "field",
+      "votes": 27,
+      "hours_ago": 48
+    },
+    {
+      "id": "g4",
+      "body": "Coaches: tracking who paid team fees",
+      "audience": "field",
+      "votes": 19,
+      "hours_ago": 72
+    }
+  ]
+}

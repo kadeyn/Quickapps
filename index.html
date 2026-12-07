@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PostLook</title>
+<meta name="description" content="A scrolling feed of small AI-built apps that crush real bottlenecks for parents, teachers and people in any job.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<div id="app">
+<header>
+  <div class="bar">
+    <button class="logo" id="home" aria-label="PostLook home">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="18" fill="#2b3cff"/><ellipse cx="32" cy="32" rx="22" ry="14" fill="#fff"/><circle cx="32" cy="32" r="9" fill="#ffd400"/><circle cx="35" cy="29" r="3" fill="#0d0e14"/></svg>PostLook
+    </button>
+    <nav class="tabs" id="tabs"></nav>
+    <button class="ib" id="bell" aria-label="Notifications"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><b id="nbadge" class="hide">0</b></button>
+    <button class="ib" id="me" aria-label="My profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></button>
+    <button class="post" id="newpost">+ Post app</button>
+  </div>
+</header>
+
+<div class="wrap">
+  <main class="feed" id="feed" aria-live="polite"></main>
+  <aside class="rail" id="rail"></aside>
+</div>
+<nav class="btabs" id="btabs"></nav>
+</div>
+
+<div class="scrim hide" id="compose" role="dialog" aria-modal="true" aria-labelledby="ctitle">
+  <form class="sheet" id="cform" novalidate>
+    <h2 id="ctitle">Post an app</h2>
+    <p class="note">Takes under a minute. Name the problem, then show how you crushed it. Your code stays private; only the link is shared.</p>
+    <div class="f"><label for="ptitle">App name</label><input id="ptitle" maxlength="40" placeholder="Tip Splitter"></div>
+    <div class="row2">
+      <div class="f"><label for="paud">Who is it for?</label><select id="paud"><option>Parents</option><option>Teachers</option><option value="Field">A job or field</option></select></div>
+      <div class="f"><label for="pfield">Which field?</label><input id="pfield" maxlength="30" placeholder="Nurses, plumbers..."></div>
+    </div>
+    <div class="f"><label for="pgap">What bottleneck does it crush?</label><input id="pgap" maxlength="120" placeholder="Grading takes my whole weekend"></div>
+    <div class="f"><label for="purl">Link to your app</label><input id="purl" type="url" inputmode="url" placeholder="https://"></div>
+    <div class="f"><label for="pdesc">What does it do?</label><textarea id="pdesc" rows="2" maxlength="160" placeholder="One or two lines"></textarea></div>
+    <div class="row2">
+      <div class="f"><label for="pprompts">Prompts used</label><input id="pprompts" type="number" min="1" max="999" value="3"></div>
+      <div class="f"><label for="pmins">Minutes to build</label><input id="pmins" type="number" min="1" max="9999" value="15"></div>
+    </div>
+    <div class="row2">
+      <div class="f"><label for="pmodel">AI used (optional)</label><select id="pmodel"><option value="">Skip</option><option>Claude</option><option>ChatGPT</option><option>Gemini</option><option>Cursor</option><option>Lovable</option><option>Replit</option><option>Other</option></select></div>
+      <div class="f"><label for="ptags">Tags</label><input id="ptags" placeholder="game, money" maxlength="40"></div>
+    </div>
+    <label style="display:flex;gap:8px;align-items:center;margin-top:14px;font-size:14px"><input type="checkbox" id="pchal" style="width:20px;height:20px"> Enter this week's challenge</label>
+    <p id="perr" role="alert"></p>
+    <div class="sbtn"><button type="button" id="cancel">Cancel</button><button class="go" type="submit">Post it</button></div>
+  </form>
+</div>
+
+<div class="scrim hide" id="notes" role="dialog" aria-modal="true" aria-labelledby="ntitle">
+  <div class="sheet"><h2 id="ntitle">Notifications</h2><div id="nlist"></div><div class="sbtn"><button type="button" id="nclose">Close</button></div></div>
+</div>
+
+
+<div class="scrim hide" id="auth" role="dialog" aria-modal="true" aria-labelledby="atitle">
+  <form class="sheet" id="aform" novalidate>
+    <h2 id="atitle">Join PostLook</h2>
+    <p class="note" id="anote">We'll email you a sign-in link. No password.</p>
+    <div id="astep1">
+      <div class="f"><label for="aemail">Email</label><input id="aemail" type="email" autocomplete="email" inputmode="email"></div>
+    </div>
+    <div id="astep2" class="hide">
+      <div class="f"><label for="aname">Your name</label><input id="aname" maxlength="40"></div>
+      <div class="f"><label for="ahandle">Handle</label><input id="ahandle" maxlength="20" placeholder="lowercase, numbers, _"></div>
+      <label style="display:flex;gap:8px;align-items:center;margin-top:14px;font-size:14px"><input type="checkbox" id="aadult" style="width:20px;height:20px"> I'm 18 or older and I agree to the <a href="#guidelines" id="aguide">guidelines</a></label>
+    </div>
+    <p id="aerr" class="err" role="alert"></p>
+    <div class="sbtn"><button type="button" id="acancel">Cancel</button><button class="go" type="submit" id="ago">Send link</button></div>
+  </form>
+</div>
+
+<div class="scrim hide" id="guide" role="dialog" aria-modal="true" aria-labelledby="gtitle">
+  <div class="sheet"><h2 id="gtitle">Guidelines</h2>
+  <ol class="gl-list"><li>You must be 18 or older.</li><li>Post your own apps only. Exact reposts are removed.</li><li>No nudity, scams, malware, or apps that collect people's info without saying so.</li><li>Be useful in comments.</li><li>Name a real bottleneck: who it helps and what it fixes.</li></ol>
+  <div class="sbtn"><button type="button" id="gclose">Close</button></div></div>
+</div>
+<div class="toast hide" id="toast" role="status"></div>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
