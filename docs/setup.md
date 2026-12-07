@@ -17,6 +17,9 @@ Without a `.env` file the app runs in **demo mode**: sample posts, and anything 
 Optional: rename the Supabase project to PostLook under **Project Settings > General**. Nothing in the code depends on the name.
 
 ## 3. Hosting
+One-time: repo **Settings > Pages > Build and deployment > Source: GitHub Actions**.
+Optional rename: repo **Settings > General > Repository name** to `postlook` (old links redirect).
+
 GitHub Pages, free. Every push to `main` builds and deploys through `.github/workflows/deploy.yml`.
 Live address: `https://kadeyn.github.io/<repo name>/`.
 
