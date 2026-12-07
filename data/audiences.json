@@ -1,0 +1,18 @@
+[
+  {
+    "key": "all",
+    "label": "Everyone"
+  },
+  {
+    "key": "parents",
+    "label": "Parents"
+  },
+  {
+    "key": "teachers",
+    "label": "Teachers"
+  },
+  {
+    "key": "field",
+    "label": "Any job or field"
+  }
+]
